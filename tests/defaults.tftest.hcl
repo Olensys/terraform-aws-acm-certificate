@@ -141,6 +141,38 @@ run "test_create_false_plans_nothing" {
   }
 }
 
+run "test_key_algorithm_defaults_to_p384" {
+  command = plan
+
+  assert {
+    condition     = var.key_algorithm == "EC_secp384r1"
+    error_message = "key_algorithm must default to EC_secp384r1."
+  }
+}
+
+run "test_key_algorithm_accepts_null" {
+  command = plan
+
+  variables {
+    key_algorithm = null
+  }
+
+  assert {
+    condition     = var.key_algorithm == null
+    error_message = "a null key_algorithm must be accepted and passed on as null."
+  }
+}
+
+run "test_key_algorithm_rejects_p256" {
+  command = plan
+
+  variables {
+    key_algorithm = "EC_prime256v1"
+  }
+
+  expect_failures = [var.key_algorithm]
+}
+
 run "test_key_algorithm_accepts_rsa" {
   command = plan
 

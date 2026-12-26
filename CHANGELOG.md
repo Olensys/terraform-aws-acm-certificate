@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0
+
+### Behaviour changes
+
+`key_algorithm` now defaults to `EC_secp384r1` and no longer accepts `EC_prime256v1`. Certificates created with the old default are replaced on upgrade. Set `key_algorithm = null` to upgrade without a replacement.
+
+When the certificate is replaced:
+
+* Its ARN changes. If another stack still uses the old ARN, the apply fails after about 20 minutes, when deleting the old certificate times out.
+* Turn on validation waiting before upgrading: leave `validation.wait` on, and with `validation.method = "external"` pass `validation.external_record_fqdns`. Otherwise the listener or CloudFront update can fail because the new certificate is still pending.
+* Additional SNI certificates (`aws_lb_listener_certificate`) are detached before the new certificate is ready, so those hostnames break in the meantime.
+* With `validation.method = "external"`, key DNS records created with `for_each` by domain before upgrading (see the README), or the plan can fail with `Invalid for_each argument`.
+* With `validation.method = "route53"`, the upgrade can delete the validation CNAME that ACM needs for renewal when a `create_before_destroy` resource uses `arn`. Run a second apply to restore it.
+
 ## [1.2.0](https://github.com/Olensys/terraform-aws-acm-certificate/compare/v1.1.0...v1.2.0) (2026-11-14)
 
 
