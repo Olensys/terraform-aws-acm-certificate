@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Olensys/terraform-aws-acm-certificate/compare/v1.2.0...v1.3.0) (2026-12-26)
+
+
+### Features
+
+* default key_algorithm to EC_secp384r1 ([#13](https://github.com/Olensys/terraform-aws-acm-certificate/issues/13)) ([d13d5e2](https://github.com/Olensys/terraform-aws-acm-certificate/commit/d13d5e2097283b8e21f5c9ae0d49b5974860b179))
+
 ## 1.3.0
 
 ### Behaviour changes
